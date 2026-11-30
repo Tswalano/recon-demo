@@ -146,6 +146,20 @@ figures every 5 minutes while idle, and the page's Redis figures are cached for 
 while idle, plus about 4 a refresh while the page is open (check your plan's limit). `REDIS_PREFIX` (default `recon-demo`) names the keys, if two apps
 share one Redis.
 
+### 7. (Optional) Run it as a Docker app
+The repository has a `Dockerfile`, so it can also run as a Docker app, for trying the Ops Console's Docker support.
+
+1. On the server's **Components** card, install **Docker**.
+2. **New app** with this repository: choose **Docker** next to Python (the console offers it because of the
+   `Dockerfile`). Give it its own name (e.g. `recon-docker`) and a database as usual.
+3. Each deploy builds the image on the server and runs it; the app listens on `PORT`, which the console sets.
+4. Workers and jobs work the same way, inside the image: `python -m app.worker`, `python -m app.jobs.recon`,
+   `python -m app.redis_worker`.
+
+One difference: files the app keeps on disk (the inbox, archive and failed folders in `/data/files`) live inside the
+container, so they're gone when it restarts or redeploys. The database keeps everything else. Upload files again after
+a redeploy, or run the non-Docker app for the SFTP drop box.
+
 ## The demo
 
 `samples/` holds the files for it, and [samples/README.md](samples/README.md) a 10-minute script: a clean pair, a file
